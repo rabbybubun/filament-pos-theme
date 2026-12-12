@@ -1,0 +1,300 @@
+/*!
+ * filament-pos-theme — dense POS/CRM theme for Filament v3/v4
+ * Author: Md. Rabby Islam (https://smrabby.com) · License: MIT
+ *
+ * Pure CSS overlay: it tightens Filament's default spacing/typography for
+ * data-heavy POS & CRM screens without forking any Blade views. Loaded as a
+ * Filament CSS asset after Filament's own styles, so plain (non-!important)
+ * rules win on equal specificity; !important is used sparingly where
+ * Filament/Tailwind utilities would otherwise override density.
+ *
+ * Customise via the --fpt-* variables below in your own CSS loaded after
+ * this file. Dark mode follows Filament's `.dark` class on <html>.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+:root {
+    --fpt-font-size: 13.5px;
+    --fpt-line-height: 1.35;
+    --fpt-radius: .5rem;
+    --fpt-radius-sm: .375rem;
+    --fpt-sidebar-width: 15rem;
+    --fpt-topbar-height: 3.25rem;
+    --fpt-row-padding-y: .375rem;
+    --fpt-row-padding-x: .75rem;
+    --fpt-cell-font-size: .8125rem;
+    --fpt-header-font-size: .6875rem;
+    --fpt-input-height: 2.125rem;
+    --fpt-button-height: 2.125rem;
+    --fpt-card-padding: .875rem;
+    --fpt-gap: .75rem;
+    --fpt-bg: #f4f6f8;
+    --fpt-surface: #ffffff;
+    --fpt-surface-muted: #eef1f4;
+    --fpt-border: #dde3e8;
+    --fpt-text: #17202a;
+    --fpt-muted: #5b6b7a;
+    --fpt-accent: #0f766e;
+    --fpt-accent-hover: #115e59;
+    --fpt-accent-contrast: #ffffff;
+    --fpt-success-bg: #dcfce7; --fpt-success-text: #166534;
+    --fpt-warning-bg: #fef3c7; --fpt-warning-text: #92400e;
+    --fpt-danger-bg: #fee2e2;  --fpt-danger-text: #991b1b;
+    --fpt-info-bg: #dbeafe;    --fpt-info-text: #1e40af;
+    --fpt-neutral-bg: #e5e7eb; --fpt-neutral-text: #374151;
+    --fpt-shadow: 0 1px 2px rgb(16 24 40 / .06), 0 1px 3px rgb(16 24 40 / .08);
+    --fpt-focus-ring: 0 0 0 3px rgb(15 118 110 / .25);
+    --fpt-receipt-width: 80mm;
+}
+
+.dark {
+    --fpt-bg: #0b1117;
+    --fpt-surface: #121a22;
+    --fpt-surface-muted: #18222c;
+    --fpt-border: #26313d;
+    --fpt-text: #e6edf3;
+    --fpt-muted: #93a5b5;
+    --fpt-accent: #2dd4bf;
+    --fpt-accent-hover: #5eead4;
+    --fpt-accent-contrast: #04211d;
+    --fpt-success-bg: #14532d; --fpt-success-text: #bbf7d0;
+    --fpt-warning-bg: #713f12; --fpt-warning-text: #fde68a;
+    --fpt-danger-bg: #7f1d1d;  --fpt-danger-text: #fecaca;
+    --fpt-info-bg: #1e3a8a;    --fpt-info-text: #bfdbfe;
+    --fpt-neutral-bg: #374151; --fpt-neutral-text: #e5e7eb;
+    --fpt-shadow: 0 1px 2px rgb(0 0 0 / .4);
+    --fpt-focus-ring: 0 0 0 3px rgb(45 212 191 / .3);
+}
+
+/* ------------------------------------------------------------------- base */
+.fi-body, body.fi-body {
+    background: var(--fpt-bg);
+    color: var(--fpt-text);
+    font-size: var(--fpt-font-size);
+    line-height: var(--fpt-line-height);
+    -webkit-font-smoothing: antialiased;
+}
+.fi-main { padding: var(--fpt-gap) !important; }
+.fi-page-header { margin-bottom: .5rem !important; }
+.fi-page-header-heading, .fi-header-heading {
+    font-size: 1.125rem !important; font-weight: 700; letter-spacing: -.01em;
+}
+.fi-page-header-subheading, .fi-header-subheading { font-size: .8125rem; color: var(--fpt-muted); }
+.fi-section, .fi-wi-stats-overview-stat, .fi-card {
+    background: var(--fpt-surface);
+    border: 1px solid var(--fpt-border);
+    border-radius: var(--fpt-radius);
+    box-shadow: var(--fpt-shadow);
+}
+.fi-section-content { padding: var(--fpt-card-padding) !important; }
+.fi-section-header { padding: .625rem var(--fpt-card-padding) !important; }
+.fi-section-header-heading { font-size: .875rem !important; font-weight: 650; }
+.fi-wi-stats-overview-stat { padding: .75rem .875rem !important; }
+.fi-wi-stats-overview-stat-value { font-size: 1.375rem !important; font-weight: 750; font-variant-numeric: tabular-nums; }
+.fi-wi-stats-overview-stat-label { font-size: .75rem; color: var(--fpt-muted); text-transform: uppercase; letter-spacing: .04em; }
+
+/* ---------------------------------------------------------------- sidebar */
+.fi-sidebar {
+    width: var(--fpt-sidebar-width) !important;
+    background: var(--fpt-surface);
+    border-inline-end: 1px solid var(--fpt-border);
+}
+.fi-sidebar-header { height: var(--fpt-topbar-height); min-height: var(--fpt-topbar-height); padding: 0 .875rem !important; }
+.fi-sidebar-nav { padding: .5rem .5rem 1rem !important; gap: .125rem; }
+.fi-sidebar-group-label {
+    font-size: .625rem !important; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--fpt-muted); padding: .625rem .5rem .25rem;
+}
+.fi-sidebar-item-button, .fi-sidebar-item a {
+    padding: .375rem .5rem !important; border-radius: var(--fpt-radius-sm);
+    font-size: .8125rem; gap: .5rem; min-height: 2rem;
+}
+.fi-sidebar-item-icon { width: 1.05rem !important; height: 1.05rem !important; }
+.fi-sidebar-item-button:hover, .fi-sidebar-item a:hover { background: var(--fpt-surface-muted); }
+.fi-sidebar-item.fi-active .fi-sidebar-item-button,
+.fi-sidebar-item-active .fi-sidebar-item-button {
+    background: var(--fpt-accent); color: var(--fpt-accent-contrast); font-weight: 650;
+}
+.fi-sidebar-item.fi-active .fi-sidebar-item-icon { color: var(--fpt-accent-contrast); }
+.fi-sidebar-item-badge, .fi-badge {
+    font-size: .625rem !important; font-weight: 700; line-height: 1;
+    padding: .2rem .4rem !important; border-radius: 999px; font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------- topbar */
+.fi-topbar {
+    height: var(--fpt-topbar-height); min-height: var(--fpt-topbar-height);
+    background: var(--fpt-surface); border-bottom: 1px solid var(--fpt-border);
+    box-shadow: none;
+}
+.fi-topbar nav { padding-inline: .75rem !important; gap: .5rem; }
+.fi-global-search-field input, .fi-topbar .fi-input {
+    height: var(--fpt-input-height) !important; font-size: .8125rem;
+    border-radius: var(--fpt-radius-sm);
+}
+.fi-user-menu-trigger, .fi-icon-btn { border-radius: var(--fpt-radius-sm); }
+.fi-breadcrumbs { font-size: .75rem; color: var(--fpt-muted); }
+
+/* ------------------------------------------------- tables (the POS core) */
+.fi-ta-ctn, .fi-ta {
+    background: var(--fpt-surface); border: 1px solid var(--fpt-border);
+    border-radius: var(--fpt-radius); box-shadow: var(--fpt-shadow); overflow: hidden;
+}
+.fi-ta-header, .fi-ta-header-ctn { padding: .625rem .875rem !important; }
+.fi-ta-header-heading { font-size: .9375rem !important; font-weight: 700; }
+.fi-ta-search-field input { height: var(--fpt-input-height) !important; font-size: .8125rem; }
+.fi-ta-table { font-size: var(--fpt-cell-font-size); font-variant-numeric: tabular-nums; }
+.fi-ta-table thead th, .fi-ta-header-cell {
+    font-size: var(--fpt-header-font-size) !important; font-weight: 700;
+    letter-spacing: .05em; text-transform: uppercase; color: var(--fpt-muted);
+    background: var(--fpt-surface-muted);
+    padding: .5rem var(--fpt-row-padding-x) !important;
+    border-bottom: 1px solid var(--fpt-border); white-space: nowrap;
+}
+.fi-ta-table tbody td, .fi-ta-cell {
+    padding: var(--fpt-row-padding-y) var(--fpt-row-padding-x) !important;
+    border-bottom: 1px solid var(--fpt-border); vertical-align: middle;
+}
+.fi-ta-row:hover, .fi-ta-table tbody tr:hover { background: var(--fpt-surface-muted); }
+.fi-ta-row.fi-selected, .fi-ta-table tbody tr[aria-selected="true"] { background: var(--fpt-info-bg); }
+.fi-ta-text-item-label, .fi-ta-text { font-size: var(--fpt-cell-font-size); }
+.fi-ta-text-description { font-size: .75rem; color: var(--fpt-muted); }
+.fi-ta-summary-row td, .fi-ta-table tfoot td {
+    font-weight: 750; background: var(--fpt-surface-muted);
+    padding: .5rem var(--fpt-row-padding-x) !important;
+    border-top: 2px solid var(--fpt-border);
+}
+.fi-ta-empty-state { padding: 2rem 1rem !important; }
+.fi-ta-empty-state-heading { font-size: .9375rem; }
+.fi-pagination { padding: .5rem .875rem !important; font-size: .8125rem; }
+.fi-pagination-items button, .fi-pagination-item {
+    min-width: 1.875rem; height: 1.875rem; padding: 0 .4375rem;
+    border-radius: var(--fpt-radius-sm); font-variant-numeric: tabular-nums;
+}
+.fi-ta-filters, .fi-ta-filter-indicators { font-size: .8125rem; }
+.fi-ta-actions, .fi-ta-row-actions { gap: .25rem !important; }
+.fi-ta-actions .fi-icon-btn, .fi-ta-row-actions .fi-icon-btn { width: 1.75rem; height: 1.75rem; }
+
+/* ------------------------------------------------------ buttons & badges */
+.fi-btn {
+    min-height: var(--fpt-button-height); padding: .3125rem .75rem !important;
+    font-size: .8125rem !important; font-weight: 650;
+    border-radius: var(--fpt-radius-sm); gap: .375rem; box-shadow: none;
+}
+.fi-btn-size-lg { min-height: 2.5rem; padding-inline: 1rem !important; font-size: .875rem !important; }
+.fi-btn-size-sm, .fi-btn-size-xs { min-height: 1.75rem; padding: .1875rem .5rem !important; font-size: .75rem !important; }
+.fi-btn-color-primary { background: var(--fpt-accent); color: var(--fpt-accent-contrast); }
+.fi-btn-color-primary:hover { background: var(--fpt-accent-hover); }
+.fi-btn:focus-visible, .fi-icon-btn:focus-visible, a:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: none; box-shadow: var(--fpt-focus-ring);
+}
+.fi-badge { border: 1px solid transparent; white-space: nowrap; }
+.fi-badge-color-success { background: var(--fpt-success-bg); color: var(--fpt-success-text); }
+.fi-badge-color-warning { background: var(--fpt-warning-bg); color: var(--fpt-warning-text); }
+.fi-badge-color-danger  { background: var(--fpt-danger-bg);  color: var(--fpt-danger-text); }
+.fi-badge-color-info, .fi-badge-color-primary { background: var(--fpt-info-bg); color: var(--fpt-info-text); }
+.fi-badge-color-gray    { background: var(--fpt-neutral-bg); color: var(--fpt-neutral-text); }
+
+/* ------------------------------------------------------------------- forms */
+.fi-fo-field-wrp-label, .fi-fo-field-label { font-size: .8125rem !important; font-weight: 600; }
+.fi-input, .fi-select-input, .fi-fo-select select, textarea.fi-input {
+    font-size: .8125rem !important; border-radius: var(--fpt-radius-sm);
+    border-color: var(--fpt-border); background: var(--fpt-surface); color: var(--fpt-text);
+}
+.fi-input { min-height: var(--fpt-input-height); padding-block: .3125rem !important; }
+.fi-fo-field-wrp-helper-text, .fi-fo-field-wrp-hint { font-size: .75rem; color: var(--fpt-muted); }
+.fi-fo-field-wrp-error-message { font-size: .75rem; }
+.fi-fo-repeater-item, .fi-fo-builder-item {
+    border: 1px solid var(--fpt-border); border-radius: var(--fpt-radius);
+    background: var(--fpt-surface); padding: .75rem !important;
+}
+.fi-tabs { gap: .25rem; }
+.fi-tabs-item { padding: .375rem .625rem !important; font-size: .8125rem; border-radius: var(--fpt-radius-sm); }
+.fi-modal-window { border-radius: var(--fpt-radius); background: var(--fpt-surface); }
+.fi-modal-header { padding: .875rem 1rem !important; }
+.fi-modal-heading { font-size: 1rem !important; font-weight: 700; }
+.fi-modal-content { padding: 1rem !important; }
+.fi-modal-footer { padding: .75rem 1rem !important; }
+.fi-dropdown-panel { border-radius: var(--fpt-radius); border: 1px solid var(--fpt-border); box-shadow: var(--fpt-shadow); }
+.fi-dropdown-list-item { padding: .4375rem .625rem !important; font-size: .8125rem; }
+.fi-no-notification { border-radius: var(--fpt-radius); box-shadow: var(--fpt-shadow); font-size: .8125rem; }
+
+/* ------------------------------------------------- POS helper components */
+/* Opt-in classes for custom POS/CRM screens built inside a Filament panel. */
+.fpt-pos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .625rem; }
+.fpt-pos-tile {
+    background: var(--fpt-surface); border: 1px solid var(--fpt-border);
+    border-radius: var(--fpt-radius); padding: .625rem; cursor: pointer; text-align: start;
+}
+.fpt-pos-tile:hover { border-color: var(--fpt-accent); }
+.fpt-pos-tile-price { font-weight: 750; font-variant-numeric: tabular-nums; }
+.fpt-cart-total { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fpt-money, .fpt-numeric { font-variant-numeric: tabular-nums; text-align: end; }
+.fpt-status-paid    { background: var(--fpt-success-bg); color: var(--fpt-success-text); }
+.fpt-status-due     { background: var(--fpt-danger-bg);  color: var(--fpt-danger-text); }
+.fpt-status-partial { background: var(--fpt-warning-bg); color: var(--fpt-warning-text); }
+
+/* -------------------------------------------------------------- responsive */
+@media (max-width: 1023px) {
+    :root { --fpt-sidebar-width: 16rem; }
+    .fi-main { padding: .625rem !important; }
+    .fi-ta-ctn { overflow-x: auto; }
+    .fi-ta-table { min-width: 40rem; }
+}
+@media (max-width: 640px) {
+    :root { --fpt-font-size: 13px; --fpt-row-padding-x: .5rem; --fpt-card-padding: .625rem; }
+    .fi-page-header-heading, .fi-header-heading { font-size: 1rem !important; }
+    .fi-btn { min-height: 2.25rem; } /* touch target */
+    .fi-ta-actions .fi-icon-btn, .fi-ta-row-actions .fi-icon-btn { width: 2rem; height: 2rem; }
+    .fi-pos-grid, .fpt-pos-grid { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+    .fi-wi-stats-overview-stat-value { font-size: 1.125rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ------------------------------------------------------------------- print
+ * Receipts (58mm/80mm thermal) and A4 invoices. Add .fpt-receipt or
+ * .fpt-invoice to the printable element; everything outside it is hidden.
+ * Without those classes, the panel chrome is stripped and the page content
+ * prints cleanly (useful for table/report printing). */
+@media print {
+    @page { margin: 10mm; }
+    .fi-sidebar, .fi-topbar, .fi-page-header-actions, .fi-ta-actions,
+    .fi-ta-row-actions, .fi-pagination, .fi-no, .fpt-no-print,
+    button, .fi-btn, .fi-icon-btn { display: none !important; }
+    body, .fi-body, .fi-main { background: #fff !important; color: #000 !important; padding: 0 !important; }
+    .fi-section, .fi-ta-ctn, .fi-card { border: none !important; box-shadow: none !important; }
+    .fi-ta-table { min-width: 0; font-size: 10.5pt; }
+    .fi-ta-table thead th, .fi-ta-header-cell {
+        background: #eee !important; color: #000 !important;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .fi-ta-row:hover { background: transparent !important; }
+    a { color: #000 !important; text-decoration: none !important; }
+    .fpt-page-break { break-before: page; }
+    .fpt-avoid-break { break-inside: avoid; }
+
+    /* Thermal receipt: pair with @page size in your print view if needed. */
+    .fpt-receipt {
+        width: var(--fpt-receipt-width); max-width: 100%; margin: 0 auto;
+        font-family: ui-monospace, "Courier New", monospace;
+        font-size: 11px; line-height: 1.45; color: #000;
+    }
+    .fpt-receipt[data-width="58mm"] { --fpt-receipt-width: 58mm; font-size: 10px; }
+    .fpt-receipt[data-width="80mm"] { --fpt-receipt-width: 80mm; }
+    .fpt-receipt h1, .fpt-receipt h2 { font-size: 14px; text-align: center; margin: 0 0 4px; }
+    .fpt-receipt table { width: 100%; border-collapse: collapse; }
+    .fpt-receipt td, .fpt-receipt th { padding: 2px 0; vertical-align: top; }
+    .fpt-receipt .fpt-money, .fpt-receipt td:last-child { text-align: right; }
+    .fpt-receipt hr, .fpt-receipt .fpt-rule { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+    .fpt-receipt-total { font-size: 13px; font-weight: 700; border-top: 1px solid #000; }
+
+    /* A4 invoice */
+    .fpt-invoice { width: 100%; font-size: 11pt; color: #000; }
+    .fpt-invoice table { width: 100%; border-collapse: collapse; }
+    .fpt-invoice th, .fpt-invoice td { border: 1px solid #bbb; padding: 6px 8px; }
+    .fpt-invoice th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .fpt-invoice-total { font-weight: 800; font-size: 12.5pt; }
+}
