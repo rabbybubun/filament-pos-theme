@@ -39,4 +39,20 @@ return [
     | Supported values in CSS: 58mm, 80mm (default), a4.
     */
     'receipt_width' => env('FILAMENT_POS_THEME_RECEIPT_WIDTH', '80mm'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | POS components (v0.2)
+    |--------------------------------------------------------------------------
+    | Payment methods offered by <x-fpt-pos-payment-split /> and the quick
+    | cash chips under it. Keys become the .fpt-pay-{key} CSS modifier
+    | (cash = green dot, bkash = bKash pink, card = blue).
+    */
+    'payment_methods' => [
+        'cash' => 'Cash',
+        'bkash' => 'bKash',
+        'card' => 'Card',
+    ],
+
+    'quick_amounts' => [100, 500, 1000, 2000],
 ];

@@ -12,7 +12,8 @@ Built for data-heavy admin panels: point-of-sale, inventory, invoicing, and CRM 
 - **Light + dark mode** — follows Filament's `.dark` class automatically; every colour is a `--fpt-*` CSS variable you can override
 - **Print styles** — 58mm / 80mm thermal receipts (`.fpt-receipt`) and A4 invoices (`.fpt-invoice`); panel chrome, buttons, and pagination are stripped when printing tables/reports
 - **Responsive** — horizontal table scroll on tablets, larger touch targets and a denser product grid on phones
-- **POS helpers** — opt-in `.fpt-pos-grid`, `.fpt-pos-tile`, `.fpt-cart-total`, `.fpt-money`, `.fpt-status-paid|due|partial` classes for custom POS screens inside your panel
+- **POS components (v0.2)** — Blade/Livewire-ready `<x-fpt-pos-*>` components: cart drawer (sticky on desktop, slide-over + FAB on mobile), barcode/SKU search, customer select, quantity stepper, cash/bKash/card payment split with change/due summary, hold/resume sales
+- **POS helpers** — opt-in `.fpt-pos-grid`, `.fpt-pos-tile`, `.fpt-cart-total`, `.fpt-money`, `.fpt-status-paid|due|partial` classes
 - **Accessible touches** — focus-visible rings, `prefers-reduced-motion` support, readable muted text in both modes
 
 ## Requirements
@@ -98,6 +99,56 @@ For A4, use `<div class="fpt-invoice">` with a normal table; totals can use `.fp
 </div>
 ```
 
+### POS components (v0.2)
+
+Anonymous Blade components, registered as `<x-fpt-pos-*>`. They are
+presentation only — wire them to your Livewire component state/actions.
+Publish and customise the views with
+`php artisan vendor:publish --tag=filament-pos-theme-views`.
+
+```blade
+<div class="fpt-pos-layout">
+    <div class="fpt-pos-main">
+        <div class="fpt-pos-toolbar">
+            <x-fpt-pos-barcode-search wire:model="barcode" wire:keydown.enter="scan"
+                hint="Scan or type a SKU, then press Enter." />
+            <x-fpt-pos-customer-select :customers="$customers" wire:model.live="customerId"
+                add-action="createCustomer" :meta="$customerMeta" />
+        </div>
+        <div class="fpt-pos-grid"> {{-- product tiles --}} </div>
+        <x-fpt-pos-hold-resume :held="$heldSales" hold-action="holdSale"
+            resume-action="resumeSale" discard-action="discardSale" />
+    </div>
+
+    <x-fpt-pos-cart-drawer :count="$cartCount" :subtotal="$subtotal"
+        :total="$total" checkout-action="checkout" hold-action="holdSale" clear-action="clearCart">
+        @foreach ($cart as $item)
+            <div class="fpt-cart-item">
+                <div>
+                    <div class="fpt-cart-item-name">{{ $item->name }}</div>
+                    <div class="fpt-cart-item-meta">{{ $item->sku }}</div>
+                    <x-fpt-pos-quantity-control :value="$item->qty"
+                        decrease-action="decrement({{ $item->id }})"
+                        increase-action="increment({{ $item->id }})" />
+                </div>
+                <div class="fpt-cart-item-total">৳{{ number_format($item->total, 2) }}</div>
+            </div>
+        @endforeach
+        <x-slot:footer>
+            <x-fpt-pos-payment-split :total="$total" :amounts="$payments"
+                :quick-amounts="config('filament-pos-theme.quick_amounts')"
+                quick-action="quickCash" />
+        </x-slot:footer>
+    </x-fpt-pos-cart-drawer>
+</div>
+```
+
+Bind payment inputs with `wire:model.live="payments.cash"` (`.bkash`, `.card`)
+in your component — the split component computes paid / change / due from the
+amounts you pass. On phones the cart becomes a slide-over drawer opened from
+the floating Cart button; toggle `.fpt-open` on `.fpt-cart` /
+`.fpt-cart-overlay` (the bundled buttons already do this).
+
 ## Configuration
 
 `config/filament-pos-theme.php` (publish with `--tag=filament-pos-theme-config`):
@@ -108,12 +159,18 @@ For A4, use `<div class="fpt-invoice">` with a normal table; totals can use `.fp
 | `asset_id` / `package` | — | `filament-pos-theme` / `rabbybubun/filament-pos-theme` | Filament asset registration identity |
 | `density` | `FILAMENT_POS_THEME_DENSITY` | `compact` | Informational; real density is the `--fpt-*` CSS variables |
 | `receipt_width` | `FILAMENT_POS_THEME_RECEIPT_WIDTH` | `80mm` | Default `.fpt-receipt` width (`58mm`, `80mm`, `a4`) |
+| `payment_methods` | — | cash / bKash / card | Methods shown by `<x-fpt-pos-payment-split />` |
+| `quick_amounts` | — | `[100, 500, 1000, 2000]` | Quick-cash chips under the payment split |
 
 ## Live demo
 
-👉 **[rabbybubun.github.io/filament-pos-theme](https://rabbybubun.github.io/filament-pos-theme/)** — interactive preview: POS grid + cart, compact orders table, light/dark toggle, receipt print preview.
+👉 **[rabbybubun.github.io/filament-pos-theme](https://rabbybubun.github.io/filament-pos-theme/)** — interactive preview: barcode search, customer select, cart drawer, payment split, hold/resume, compact orders table, light/dark toggle, receipt print preview.
 
 ## Screenshots
+
+![POS components — cart drawer, payment split, hold/resume](screenshots/pos-components.png)
+
+![POS components on mobile — cart FAB, barcode search](screenshots/pos-components-mobile.png)
 
 ![POS product grid + cart — light mode](screenshots/pos-grid-light.png)
 

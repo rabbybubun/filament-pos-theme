@@ -36,6 +36,17 @@ class ThemePackageTest extends TestCase
         );
     }
 
+    public function test_pos_components_exist(): void
+    {
+        $css = (string) file_get_contents(FilamentPosThemeServiceProvider::themeCssPath());
+        foreach (['.fpt-cart', '.fpt-barcode-input', '.fpt-customer-select', '.fpt-qty', '.fpt-pay-bkash', '.fpt-hold-item'] as $cls) {
+            $this->assertStringContainsString($cls, $css);
+        }
+        foreach (['cart-drawer', 'barcode-search', 'customer-select', 'quantity-control', 'payment-split', 'hold-resume'] as $component) {
+            $this->assertFileExists(FilamentPosThemeServiceProvider::componentsPath()."/{$component}.blade.php");
+        }
+    }
+
     public function test_config_and_composer_metadata_exist(): void
     {
         $this->assertFileExists(__DIR__.'/../config/filament-pos-theme.php');

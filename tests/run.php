@@ -41,6 +41,17 @@ $composer = json_decode((string) @file_get_contents($root.'/composer.json'), tru
 $check(($composer['name'] ?? null) === 'rabbybubun/filament-pos-theme', 'composer.json name is rabbybubun/filament-pos-theme');
 $check(($composer['license'] ?? null) === 'MIT', 'composer.json license is MIT');
 
+foreach (['.fpt-cart', '.fpt-cart-fab', '.fpt-barcode-input', '.fpt-customer-select', '.fpt-qty', '.fpt-pay-bkash', '.fpt-hold-item'] as $cls) {
+    $check(str_contains($css, $cls), "theme.css has POS component {$cls}");
+}
+foreach (['cart-drawer', 'barcode-search', 'customer-select', 'quantity-control', 'payment-split', 'hold-resume'] as $component) {
+    $file = $root."/resources/views/components/pos/{$component}.blade.php";
+    $check(is_file($file) && trim((string) file_get_contents($file)) !== '', "Blade component {$component} exists");
+}
+$providerSrc = (string) file_get_contents($provider);
+$check(str_contains($providerSrc, 'anonymousComponentPath') && str_contains($providerSrc, "'fpt-pos'"), 'provider registers <x-fpt-pos-*> components');
+$check(str_contains($css, '@media (max-width: 640px)') && str_contains($css, '.fpt-cart.fpt-open'), 'cart drawer is responsive (slide-over + FAB)');
+
 if ($failures !== []) {
     fwrite(STDERR, "\n".count($failures)." check(s) failed.\n");
     exit(1);

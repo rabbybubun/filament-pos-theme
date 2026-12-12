@@ -28,6 +28,9 @@ class FilamentPosThemeServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'filament-pos-theme');
+        $this->registerBladeComponents();
+
         if ($this->app->runningInConsole()) {
             $this->publishes([
                 __DIR__.'/../config/filament-pos-theme.php' => config_path('filament-pos-theme.php'),
@@ -36,6 +39,10 @@ class FilamentPosThemeServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../resources/css/theme.css' => resource_path('css/filament-pos-theme.css'),
             ], 'filament-pos-theme-css');
+
+            $this->publishes([
+                __DIR__.'/../resources/views' => resource_path('views/vendor/filament-pos-theme'),
+            ], 'filament-pos-theme-views');
         }
 
         if (! config('filament-pos-theme.register_asset', true)) {
@@ -77,6 +84,33 @@ class FilamentPosThemeServiceProvider extends ServiceProvider
             ],
             package: (string) config('filament-pos-theme.package', 'rabbybubun/filament-pos-theme')
         );
+    }
+
+    /**
+     * Register the POS Blade components as <x-fpt-pos-*> anonymous
+     * components (cart drawer, barcode search, customer select, quantity
+     * control, payment split, hold/resume). Skipped silently when Blade
+     * is unavailable (CLI tooling, tests).
+     */
+    protected function registerBladeComponents(): void
+    {
+        $blade = 'Illuminate\\Support\\Facades\\Blade';
+
+        if (! class_exists($blade)) {
+            return;
+        }
+
+        $path = __DIR__.'/../resources/views/components/pos';
+
+        if (is_dir($path)) {
+            $blade::anonymousComponentPath($path, 'fpt-pos');
+        }
+    }
+
+    /** Directory holding the POS Blade components. */
+    public static function componentsPath(): string
+    {
+        return __DIR__.'/../resources/views/components/pos';
     }
 
     /**

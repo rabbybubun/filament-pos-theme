@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
+### Added
+- POS components (CSS + Blade/Livewire-ready `<x-fpt-pos-*>` anonymous
+  components, publishable views): cart drawer (sticky column on desktop,
+  slide-over + overlay + FAB on mobile), barcode/SKU search, customer
+  select, quantity stepper, payment split across cash / bKash / card with
+  quick-cash chips and paid/change/due summary, and hold/resume sale UI.
+- Config: `payment_methods` and `quick_amounts`.
+- Interactive demo updated with all components (mobile verified at 390px)
+  and new screenshots.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

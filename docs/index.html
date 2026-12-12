@@ -1,89 +1,273 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Filament POS Theme — Live Demo</title>
-<meta name="description" content="Dense POS / CRM theme for Filament: compact tables, POS grid, light and dark mode, receipt and invoice print styles.">
+<meta name="description" content="Dense POS / CRM theme for Filament with cart drawer, barcode search, customer select, payment split and hold/resume sale components.">
 <style>
-:root{--fpt-bg:#f4f6f8;--fpt-surface:#fff;--fpt-surface-muted:#eef1f4;--fpt-border:#dde3e8;--fpt-text:#17202a;--fpt-muted:#5b6b7a;--fpt-accent:#0f766e;--fpt-accent-hover:#115e59;--fpt-shadow:0 1px 2px rgb(16 24 40/.06),0 1px 3px rgb(16 24 40/.08)}
-.dark{--fpt-bg:#0b1117;--fpt-surface:#121a22;--fpt-surface-muted:#18222c;--fpt-border:#26313d;--fpt-text:#e6edf3;--fpt-muted:#93a5b5;--fpt-accent:#2dd4bf;--fpt-accent-hover:#5eead4}
+:root{--fpt-bg:#f4f6f8;--fpt-surface:#fff;--fpt-surface-muted:#eef1f4;--fpt-border:#dde3e8;--fpt-text:#17202a;--fpt-muted:#5b6b7a;--fpt-accent:#0f766e;--fpt-accent-hover:#115e59;--fpt-accent-contrast:#fff;--fpt-success-text:#166534;--fpt-danger-text:#991b1b;--fpt-shadow:0 1px 2px rgb(16 24 40/.06),0 1px 3px rgb(16 24 40/.08);--fpt-radius:.5rem;--fpt-radius-sm:.375rem;--fpt-gap:.75rem;--fpt-focus-ring:0 0 0 3px rgb(15 118 110/.25)}
+.dark{--fpt-bg:#0b1117;--fpt-surface:#121a22;--fpt-surface-muted:#18222c;--fpt-border:#26313d;--fpt-text:#e6edf3;--fpt-muted:#93a5b5;--fpt-accent:#2dd4bf;--fpt-accent-hover:#5eead4;--fpt-accent-contrast:#04211d;--fpt-success-text:#bbf7d0;--fpt-danger-text:#fecaca}
 *{box-sizing:border-box}body{margin:0;font:13.5px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fpt-bg);color:var(--fpt-text)}
-a{color:var(--fpt-accent)} .top{height:52px;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--fpt-surface);border-bottom:1px solid var(--fpt-border);position:sticky;top:0;z-index:5}
-.logo{font-weight:800;font-size:16px}.logo span{color:var(--fpt-accent)} .sp{flex:1}
-.btn{height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--fpt-border);background:var(--fpt-surface);color:var(--fpt-text);cursor:pointer;font-weight:600}
-.btn.primary{background:var(--fpt-accent);border-color:var(--fpt-accent);color:#fff}.dark .btn.primary{color:#04211d}
-.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 60px}
-.hero h1{font-size:34px;margin:8px 0}.hero p{color:var(--fpt-muted);font-size:16px;max-width:760px}
+a{color:var(--fpt-accent);white-space:nowrap}.top{min-height:52px;display:flex;align-items:center;gap:16px;padding:8px 20px;background:var(--fpt-surface);border-bottom:1px solid var(--fpt-border);position:sticky;top:0;z-index:30}
+.logo{font-weight:800;font-size:16px}.logo span{color:var(--fpt-accent)}.sp{flex:1}
+.btn{min-height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--fpt-border);background:var(--fpt-surface);color:var(--fpt-text);cursor:pointer;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center}
+.btn.primary{background:var(--fpt-accent);border-color:var(--fpt-accent);color:var(--fpt-accent-contrast);text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 84px}.hero h1{font-size:34px;margin:8px 0}.hero p{color:var(--fpt-muted);font-size:16px;max-width:780px}
 code{background:var(--fpt-surface-muted);padding:2px 7px;border-radius:6px}
-.grid2{display:grid;grid-template-columns:1fr 360px;gap:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
-.card{background:var(--fpt-surface);border:1px solid var(--fpt-border);border-radius:12px;box-shadow:var(--fpt-shadow);padding:16px;margin:16px 0}
+.card{background:var(--fpt-surface);border:1px solid var(--fpt-border);border-radius:12px;box-shadow:var(--fpt-shadow);padding:16px;margin:16px 0;min-width:0}
 .card h2{margin:0 0 12px;font-size:18px}
 .pos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.tile{text-align:left;padding:14px;border:1px solid var(--fpt-border);border-radius:10px;background:var(--fpt-surface);color:var(--fpt-text);cursor:pointer}
-.tile:hover{border-color:var(--fpt-accent)} .tile b{display:block;margin-bottom:6px}.price{color:var(--fpt-accent);font-weight:800}
-table{width:100%;border-collapse:collapse;font-size:13px}th{text-transform:uppercase;font-size:11px;letter-spacing:.04em;color:var(--fpt-muted);text-align:left}
-th,td{padding:7px 10px;border-bottom:1px solid var(--fpt-border)}tr:hover td{background:var(--fpt-surface-muted)}
+.tile{text-align:left;padding:14px;border:1px solid var(--fpt-border);border-radius:10px;background:var(--fpt-surface);color:var(--fpt-text);cursor:pointer;min-width:0}
+.tile:hover{border-color:var(--fpt-accent)}.tile b{display:block;margin-bottom:6px;overflow-wrap:anywhere}.tile small{color:var(--fpt-muted);display:block}.price{color:var(--fpt-accent);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-transform:uppercase;font-size:11px;letter-spacing:.04em;color:var(--fpt-muted);text-align:left}th,td{padding:7px 10px;border-bottom:1px solid var(--fpt-border)}
 .badge{padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}.paid{background:#dcfce7;color:#166534}.due{background:#fee2e2;color:#991b1b}.partial{background:#fef3c7;color:#92400e}
 .dark .paid{background:#14532d;color:#bbf7d0}.dark .due{background:#7f1d1d;color:#fecaca}.dark .partial{background:#713f12;color:#fde68a}
-.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding-top:12px}
-.receipt{width:300px;margin:auto;background:#fff;color:#111;padding:20px;font-family:ui-monospace,monospace;font-size:13px;border:1px dashed #bbb}
-.receipt h3{text-align:center;margin:0}.receipt table td{border:0;padding:3px 0;color:#111}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.shots img{width:100%;border-radius:10px;border:1px solid var(--fpt-border)}
+.receipt{width:100%;max-width:300px;margin:auto;background:#fff;color:#111;padding:20px;font-family:ui-monospace,monospace;font-size:13px;border:1px dashed #bbb}
+.receipt h3{text-align:center;margin:0}.receipt td{border:0;padding:3px 0;color:#111}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}.shots img{width:100%;border-radius:10px;border:1px solid var(--fpt-border)}
 footer{color:var(--fpt-muted);text-align:center;padding:30px}
-.top a{white-space:nowrap}.btn{white-space:nowrap}
-@media(max-width:640px){
- .top{height:auto;flex-wrap:wrap;gap:8px 12px;padding:10px 14px}
- .logo{flex:1 1 auto;font-size:15px}
- .sp{display:none}
- .top .btn{height:32px;padding:0 10px;font-size:12.5px}
- .wrap{padding:18px 14px 48px}
- .hero h1{font-size:27px;line-height:1.15}
- .hero p{font-size:15px}
- .hero code{display:block;overflow-x:auto;white-space:nowrap;padding:8px 10px}
- .pos{grid-template-columns:repeat(2,1fr)}
- .tile{padding:12px}
- .receipt{width:100%;max-width:300px}
- .shots{grid-template-columns:1fr}
+/* ------------------------------------------------ POS components (v0.2) */
+/* Cart drawer, barcode search, customer select, quantity controls,
+   payment split (cash/bKash/card) and hold/resume sale UI.
+   Markup: resources/views/components/pos/*.blade.php (<x-fpt-pos-*>),
+   or copy the documented classes into any Livewire/Blade view. */
+:root {
+    --fpt-cart-width: 24rem;
+    --fpt-touch: 2.75rem;              /* min touch target on POS screens */
+    --fpt-bkash: #e2136e;              /* bKash brand pink (payment chip) */
+    --fpt-overlay: rgb(9 14 20 / .5);
+    --fpt-drawer-shadow: -8px 0 32px rgb(16 24 40 / .18);
 }
-@media print{body>*{display:none}body>.print-area{display:block}}
-</style>
-</head>
-<body>
-<header class="top"><div class="logo">Filament <span>POS Theme</span></div><a href="https://github.com/rabbybubun/filament-pos-theme">GitHub</a><a href="https://packagist.org/packages/rabbybubun/filament-pos-theme">Packagist</a><div class="sp"></div><button class="btn" onclick="document.documentElement.classList.toggle('dark')">🌙 Dark / Light</button><a class="btn primary" style="display:flex;align-items:center;text-decoration:none" href="https://github.com/rabbybubun/filament-pos-theme">⭐ Star on GitHub</a></header>
+.dark { --fpt-overlay: rgb(0 0 0 / .65); --fpt-drawer-shadow: -8px 0 32px rgb(0 0 0 / .55); }
+
+/* Layout: product area + fixed cart column on desktop */
+.fpt-pos-layout { display: grid; grid-template-columns: minmax(0,1fr) var(--fpt-cart-width); gap: var(--fpt-gap); align-items: start; }
+.fpt-pos-main { display: grid; gap: var(--fpt-gap); min-width: 0; }
+.fpt-pos-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.fpt-pos-toolbar > * { min-width: 0; }
+
+/* Barcode / SKU search — big, scanner-friendly (Enter submits) */
+.fpt-barcode { position: relative; flex: 1 1 16rem; }
+.fpt-barcode-icon { position: absolute; inset-inline-start: .625rem; top: calc(var(--fpt-touch) / 2); translate: 0 -50%; color: var(--fpt-muted); pointer-events: none; font-size: 1rem; line-height: 1; }
+.fpt-barcode-input {
+    width: 100%; min-height: var(--fpt-touch); padding: .5rem .75rem .5rem 2.25rem;
+    font-size: 1rem; font-variant-numeric: tabular-nums; letter-spacing: .02em;
+    background: var(--fpt-surface); color: var(--fpt-text);
+    border: 2px solid var(--fpt-border); border-radius: var(--fpt-radius);
+}
+.fpt-barcode-input:focus { border-color: var(--fpt-accent); outline: none; box-shadow: var(--fpt-focus-ring); }
+.fpt-barcode-hint { font-size: .75rem; color: var(--fpt-muted); margin-top: .25rem; }
+
+/* Customer select */
+.fpt-customer { display: flex; gap: .5rem; align-items: stretch; flex: 1 1 14rem; }
+.fpt-customer-select {
+    flex: 1; min-width: 0; min-height: var(--fpt-touch); padding: .5rem .625rem;
+    font-size: .875rem; background: var(--fpt-surface); color: var(--fpt-text);
+    border: 1px solid var(--fpt-border); border-radius: var(--fpt-radius);
+}
+.fpt-customer-add { min-width: var(--fpt-touch); min-height: var(--fpt-touch); border-radius: var(--fpt-radius); border: 1px solid var(--fpt-border); background: var(--fpt-surface-muted); color: var(--fpt-text); font-size: 1.125rem; cursor: pointer; }
+.fpt-customer-meta { font-size: .75rem; color: var(--fpt-muted); }
+
+/* Cart drawer: static column on desktop, slide-over on smaller screens.
+   Toggle with .fpt-open on the drawer + overlay (Alpine x-show / class). */
+.fpt-cart {
+    background: var(--fpt-surface); border: 1px solid var(--fpt-border);
+    border-radius: var(--fpt-radius); box-shadow: var(--fpt-shadow);
+    display: flex; flex-direction: column; max-height: calc(100dvh - 2rem);
+    position: sticky; top: var(--fpt-gap);
+}
+.fpt-cart-header { display: flex; align-items: center; gap: .5rem; padding: .75rem .875rem; border-bottom: 1px solid var(--fpt-border); }
+.fpt-cart-title { font-size: .9375rem; font-weight: 750; margin: 0; }
+.fpt-cart-count { background: var(--fpt-accent); color: var(--fpt-accent-contrast); border-radius: 999px; padding: .125rem .5rem; font-size: .75rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.fpt-cart-close { margin-inline-start: auto; display: none; }
+.fpt-cart-items { overflow-y: auto; padding: .375rem .875rem; flex: 1; }
+.fpt-cart-empty { color: var(--fpt-muted); text-align: center; padding: 2rem .5rem; font-size: .875rem; }
+.fpt-cart-item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem .625rem; padding: .625rem 0; border-bottom: 1px dashed var(--fpt-border); align-items: center; }
+.fpt-cart-item-name { font-weight: 650; font-size: .875rem; overflow-wrap: anywhere; }
+.fpt-cart-item-meta { color: var(--fpt-muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.fpt-cart-item-total { font-weight: 750; font-variant-numeric: tabular-nums; text-align: end; }
+.fpt-cart-remove { background: none; border: 0; color: var(--fpt-danger-text); cursor: pointer; font-size: .8125rem; padding: .25rem; }
+.fpt-cart-footer { border-top: 1px solid var(--fpt-border); padding: .75rem .875rem; display: grid; gap: .5rem; }
+.fpt-cart-row { display: flex; justify-content: space-between; gap: 1rem; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.fpt-cart-row.fpt-grand { font-size: 1.125rem; font-weight: 800; border-top: 1px solid var(--fpt-border); padding-top: .5rem; }
+.fpt-cart-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.fpt-cart-actions .fpt-checkout { grid-column: 1 / -1; min-height: 3rem; font-size: 1rem; font-weight: 800; }
+.fpt-cart-overlay { display: none; }
+.fpt-cart-fab {
+    display: none; position: fixed; inset-inline: 1rem; bottom: 1rem; z-index: 40;
+    min-height: 3.25rem; border-radius: 999px; border: 0; cursor: pointer;
+    background: var(--fpt-accent); color: var(--fpt-accent-contrast);
+    font-size: 1rem; font-weight: 800; box-shadow: var(--fpt-drawer-shadow);
+    align-items: center; justify-content: center; gap: .5rem; padding: 0 1.25rem;
+}
+
+/* Quantity stepper */
+.fpt-qty { display: inline-flex; align-items: stretch; border: 1px solid var(--fpt-border); border-radius: var(--fpt-radius-sm); overflow: hidden; background: var(--fpt-surface); }
+.fpt-qty-btn { width: 2.25rem; min-height: 2.25rem; border: 0; background: var(--fpt-surface-muted); color: var(--fpt-text); font-size: 1rem; font-weight: 700; cursor: pointer; }
+.fpt-qty-btn:active { background: var(--fpt-border); }
+.fpt-qty-btn:disabled { opacity: .45; cursor: not-allowed; }
+.fpt-qty-input { width: 3rem; border: 0; text-align: center; font-size: .9375rem; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--fpt-surface); color: var(--fpt-text); -moz-appearance: textfield; appearance: textfield; }
+.fpt-qty-input::-webkit-outer-spin-button, .fpt-qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Payment split: cash / bKash / card rows + paid/change/due summary */
+.fpt-pay { display: grid; gap: .5rem; }
+.fpt-pay-row { display: grid; grid-template-columns: 7.5rem minmax(0,1fr); gap: .5rem; align-items: center; }
+.fpt-pay-label { display: inline-flex; align-items: center; gap: .375rem; font-weight: 700; font-size: .875rem; }
+.fpt-pay-dot { width: .625rem; height: .625rem; border-radius: 999px; flex: none; }
+.fpt-pay-cash .fpt-pay-dot { background: #16a34a; }
+.fpt-pay-bkash .fpt-pay-dot { background: var(--fpt-bkash); }
+.fpt-pay-card .fpt-pay-dot { background: #2563eb; }
+.fpt-pay-input {
+    width: 100%; min-height: var(--fpt-touch); padding: .5rem .625rem; text-align: end;
+    font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    background: var(--fpt-surface); color: var(--fpt-text);
+    border: 1px solid var(--fpt-border); border-radius: var(--fpt-radius-sm);
+}
+.fpt-pay-input:focus { border-color: var(--fpt-accent); outline: none; box-shadow: var(--fpt-focus-ring); }
+.fpt-pay-quick { display: flex; flex-wrap: wrap; gap: .375rem; }
+.fpt-pay-chip { min-height: 2.25rem; padding: 0 .75rem; border-radius: 999px; border: 1px solid var(--fpt-border); background: var(--fpt-surface-muted); color: var(--fpt-text); font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; }
+.fpt-pay-summary { display: grid; gap: .25rem; background: var(--fpt-surface-muted); border-radius: var(--fpt-radius-sm); padding: .625rem .75rem; }
+.fpt-pay-change { color: var(--fpt-success-text); font-weight: 800; }
+.fpt-pay-due { color: var(--fpt-danger-text); font-weight: 800; }
+
+/* Hold / resume sales */
+.fpt-hold-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.fpt-hold-list { display: grid; gap: .5rem; }
+.fpt-hold-item {
+    display: flex; flex-wrap: wrap; gap: .375rem .75rem; align-items: center;
+    border: 1px solid var(--fpt-border); border-radius: var(--fpt-radius);
+    background: var(--fpt-surface); padding: .625rem .75rem; font-size: .875rem;
+}
+.fpt-hold-ref { font-weight: 800; font-variant-numeric: tabular-nums; }
+.fpt-hold-meta { color: var(--fpt-muted); font-size: .75rem; }
+.fpt-hold-item .fpt-resume { margin-inline-start: auto; }
+.fpt-btn-hold, .fpt-btn-resume {
+    min-height: 2.5rem; padding: 0 .875rem; border-radius: var(--fpt-radius-sm);
+    border: 1px solid var(--fpt-border); background: var(--fpt-surface-muted);
+    color: var(--fpt-text); font-weight: 700; cursor: pointer;
+}
+.fpt-btn-resume { background: var(--fpt-accent); border-color: var(--fpt-accent); color: var(--fpt-accent-contrast); }
+
+/* Drawer behaviour below desktop */
+@media (max-width: 1023px) {
+    .fpt-pos-layout { grid-template-columns: minmax(0,1fr); }
+    .fpt-cart {
+        position: fixed; inset-block: 0; inset-inline-end: 0; z-index: 50;
+        width: min(var(--fpt-cart-width), 100vw); max-height: none;
+        border-radius: 0; box-shadow: var(--fpt-drawer-shadow);
+        translate: 105% 0; transition: translate .25s ease;
+    }
+    [dir="rtl"] .fpt-cart { translate: -105% 0; }
+    .fpt-cart.fpt-open { translate: 0 0; }
+    .fpt-cart-close { display: inline-flex; }
+    .fpt-cart-overlay {
+        display: block; position: fixed; inset: 0; z-index: 49;
+        background: var(--fpt-overlay); opacity: 0; pointer-events: none; transition: opacity .25s ease;
+    }
+    .fpt-cart-overlay.fpt-open { opacity: 1; pointer-events: auto; }
+    .fpt-cart-fab { display: inline-flex; }
+}
+@media (max-width: 640px) {
+    .fpt-barcode, .fpt-customer { flex-basis: 100%; }
+    .fpt-pay-row { grid-template-columns: 6.5rem minmax(0,1fr); }
+    .fpt-qty-btn { width: 2.5rem; min-height: 2.5rem; }   /* thumb-friendly */
+    .fpt-cart-actions { grid-template-columns: 1fr 1fr; }
+    .fpt-hold-item .fpt-resume { margin-inline-start: 0; flex: 1; }
+}
+@media print {
+    .fpt-cart, .fpt-cart-overlay, .fpt-cart-fab, .fpt-pos-toolbar, .fpt-hold-bar { display: none !important; }
+}
+
+@media(max-width:640px){
+ .top{flex-wrap:wrap;gap:8px 12px;padding:10px 14px}.logo{flex:1 1 auto;font-size:15px}.sp{display:none}
+ .btn{min-height:32px;padding:0 10px;font-size:12.5px}.wrap{padding:18px 14px 96px}
+ .hero h1{font-size:27px;line-height:1.15}.hero p{font-size:15px}
+ .hero code{display:block;overflow-x:auto;white-space:nowrap;padding:8px 10px}
+ .pos{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:12px}.shots{grid-template-columns:1fr}
+}
+</style></head><body>
+<header class="top"><div class="logo">Filament <span>POS Theme</span></div><a href="https://github.com/rabbybubun/filament-pos-theme">GitHub</a><a href="https://packagist.org/packages/rabbybubun/filament-pos-theme">Packagist</a><div class="sp"></div><button class="btn" onclick="document.documentElement.classList.toggle('dark')">🌙 Dark / Light</button><a class="btn primary" href="https://github.com/rabbybubun/filament-pos-theme">⭐ Star on GitHub</a></header>
 <main class="wrap">
-<section class="hero"><h1>Dense POS / CRM theme for Filament</h1><p>Compact tables, tighter sidebar &amp; topbar, POS product grid, light + dark mode, and 58/80mm receipt + A4 invoice print styles. Pure CSS overlay — no Blade views forked.</p><p><code>composer require rabbybubun/filament-pos-theme</code></p></section>
+<section class="hero"><h1>Dense POS / CRM theme for Filament</h1><p>Compact tables, POS components — cart drawer, barcode search, customer select, quantity controls, cash/bKash/card payment split, hold/resume sales — light + dark mode, receipt print styles.</p><p><code>composer require rabbybubun/filament-pos-theme</code></p></section>
 
-<div class="grid2">
-<section class="card"><h2>🛒 POS product grid — click to add to cart</h2><div class="pos" id="pos"></div></section>
-<aside class="card"><h2>Cart</h2><table><tbody id="cart"><tr><td colspan="3" style="color:var(--fpt-muted)">Cart is empty — click a product.</td></tr></tbody></table><div class="total"><span>Total</span><span id="total">৳0</span></div><p><button class="btn primary" style="width:100%" onclick="window.print()">Print receipt</button></p></aside>
+<div class="fpt-pos-layout">
+ <div class="fpt-pos-main">
+  <section class="card"><h2>🛒 POS — scan, search, sell</h2>
+   <div class="fpt-pos-toolbar">
+    <div class="fpt-barcode"><span class="fpt-barcode-icon">▦</span><input id="barcode" class="fpt-barcode-input" type="search" placeholder="Scan barcode / type SKU, press Enter…" autocomplete="off" aria-label="Barcode search"><div class="fpt-barcode-hint">Try SKU <b>PNJ-001</b> or search “mouse”.</div></div>
+    <div><div class="fpt-customer"><select id="customer" class="fpt-customer-select" aria-label="Customer"><option value="">Walk-in customer</option><option>Amin Khan · 017•••5251</option><option>Fatema Begum</option><option>Nasir Chowdhury</option></select><button class="fpt-customer-add" aria-label="Add customer" onclick="alert('Demo: open your create-customer form here')">+</button></div><div class="fpt-customer-meta" id="custmeta">No due balance</div></div>
+   </div>
+   <div class="pos" id="pos" style="margin-top:14px"></div>
+  </section>
+  <section class="card"><h2>⏸ Held sales</h2><div class="fpt-hold-list" id="held"></div></section>
+  <section class="card"><h2>📋 Compact orders table</h2><div style="overflow-x:auto"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+ </div>
+
+ <div>
+  <div class="fpt-cart-overlay" id="overlay" onclick="closeCart()"></div>
+  <aside class="fpt-cart" id="cartDrawer" aria-label="Cart">
+   <div class="fpt-cart-header"><h3 class="fpt-cart-title">Cart</h3><span class="fpt-cart-count" id="count">0</span><button class="fpt-cart-close btn" onclick="closeCart()" aria-label="Close cart">✕</button></div>
+   <div class="fpt-cart-items" id="items"></div>
+   <div class="fpt-cart-footer">
+    <div class="fpt-pay" id="pay">
+     <label class="fpt-pay-row fpt-pay-cash"><span class="fpt-pay-label"><span class="fpt-pay-dot"></span>Cash</span><input class="fpt-pay-input" id="pay-cash" type="number" min="0" inputmode="decimal" placeholder="0.00"></label>
+     <label class="fpt-pay-row fpt-pay-bkash"><span class="fpt-pay-label"><span class="fpt-pay-dot"></span>bKash</span><input class="fpt-pay-input" id="pay-bkash" type="number" min="0" inputmode="decimal" placeholder="0.00"></label>
+     <label class="fpt-pay-row fpt-pay-card"><span class="fpt-pay-label"><span class="fpt-pay-dot"></span>Card</span><input class="fpt-pay-input" id="pay-card" type="number" min="0" inputmode="decimal" placeholder="0.00"></label>
+     <div class="fpt-pay-quick" id="quick"></div>
+     <div class="fpt-pay-summary" id="paysummary"></div>
+    </div>
+    <div class="fpt-cart-row fpt-grand"><span>Total</span><span id="total">৳0</span></div>
+    <div class="fpt-cart-actions">
+     <button class="fpt-btn-hold" onclick="holdSale()">⏸ Hold sale</button>
+     <button class="fpt-btn-hold" onclick="clearCart()">Clear</button>
+     <button class="btn primary fpt-checkout" onclick="checkout()">Checkout</button>
+    </div>
+   </div>
+  </aside>
+  <button class="fpt-cart-fab" id="fab" onclick="openCart()">🛒 Cart</button>
+ </div>
 </div>
 
-<section class="card"><h2>📋 Compact orders table</h2><div style="overflow-x:auto"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead><tbody id="orders"></tbody></table></div></section>
-
-<div class="grid2">
-<section class="card print-area"><h2>🧾 80mm receipt print preview</h2><div class="receipt"><h3>Faridpur Web Host</h3><p style="text-align:center">POS Receipt · #1001</p><hr><table id="receipt"></table><hr><table><tr><td><b>Total</b></td><td style="text-align:right"><b id="rtotal">৳0</b></td></tr></table><p style="text-align:center">Thank you!</p></div></section>
-<section class="card"><h2>✨ Features</h2><ul><li>Compact tables, tabular numbers, status badges</li><li>Light + dark via Filament <code>.dark</code> class</li><li>CSS variables <code>--fpt-*</code> for brand colours &amp; density</li><li>58mm / 80mm receipt + A4 invoice print styles</li><li>Responsive POS grid, larger touch targets on phones</li><li>Filament v3 + v4, Laravel 10–12, PHP 8.1+</li></ul><p>⭐ If this helps you, please <a href="https://github.com/rabbybubun/filament-pos-theme">star the repo</a> ❤️</p></section>
-</div>
-
+<section class="card"><h2>🧾 80mm receipt print preview</h2><div class="receipt"><h3>Faridpur Web Host</h3><p style="text-align:center">POS Receipt · #1001</p><hr><table id="receipt"></table><hr><table><tr><td><b>Total</b></td><td style="text-align:right"><b id="rtotal">৳0</b></td></tr></table><p style="text-align:center">Thank you!</p></div></section>
 <section class="card"><h2>📸 Screenshots</h2><div class="shots">
+<img src="screenshots/pos-components.png" alt="POS components — cart drawer and payment split">
 <img src="screenshots/pos-grid-light.png" alt="POS grid light mode">
 <img src="screenshots/orders-dark.png" alt="Orders table dark mode">
 <img src="screenshots/receipt-print.png" alt="Receipt print preview">
-</div></section>
-</main>
-<footer>MIT · Md. Rabby Islam · <a href="https://smrabby.com">smrabby.com</a></footer>
+</div><p>⭐ If this helps you, please <a href="https://github.com/rabbybubun/filament-pos-theme">star the repo</a> ❤️</p></section>
+</main><footer>MIT · Md. Rabby Islam · <a href="https://smrabby.com">smrabby.com</a></footer>
 <script>
-const products=[["Premium Cotton Panjabi",1450],["Wireless Mouse",850],["Mechanical Keyboard",3200],["USB-C Hub",1950],["Notebook A5",180],["Ball Pen (12 pcs)",240],["Desk Lamp",1250],["Water Bottle 1L",450]];
-const cart={};
-const pos=document.getElementById('pos');
-products.forEach(([n,p],i)=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<b>${n}</b><span class="price">৳${p.toLocaleString()}</span>`;b.onclick=()=>{cart[i]=(cart[i]||0)+1;render()};pos.appendChild(b)});
-function render(){let t=0,rows='',rrows='';for(const i in cart){const[n,p]=products[i],q=cart[i];t+=p*q;rows+=`<tr><td>${n}</td><td>×${q}</td><td style="text-align:right">৳${(p*q).toLocaleString()}</td></tr>`;rrows+=`<tr><td>${n} ×${q}</td><td style="text-align:right">৳${(p*q).toLocaleString()}</td></tr>`}
-document.getElementById('cart').innerHTML=rows||'<tr><td colspan="3">Cart is empty</td></tr>';
-document.getElementById('receipt').innerHTML=rrows;document.getElementById('total').textContent='৳'+t.toLocaleString();document.getElementById('rtotal').textContent='৳'+t.toLocaleString()}
-const orders=[[1001,"Amin Khan",3,4850,4850,"paid"],[1002,"Fatema Begum",1,1450,500,"partial"],[1003,"Nasir Chowdhury",5,9200,0,"due"],[1004,"Sumaiya Tapsin",2,2100,2100,"paid"],[1005,"Rifat Khan",4,6700,3000,"partial"]];
-document.getElementById('orders').innerHTML=orders.map(o=>`<tr><td>#${o[0]}</td><td>${o[1]}</td><td>${o[2]}</td><td>৳${o[3].toLocaleString()}</td><td>৳${o[4].toLocaleString()}</td><td><span class="badge ${o[5]}">${o[5].toUpperCase()}</span></td></tr>`).join('');
-cart[0]=1;cart[1]=2;render();
-</script>
-</body>
-</html>
+const products=[["Premium Cotton Panjabi",1450,"PNJ-001"],["Wireless Mouse",850,"MSE-002"],["Mechanical Keyboard",3200,"KBD-003"],["USB-C Hub",1950,"HUB-004"],["Notebook A5",180,"NTB-005"],["Ball Pen (12 pcs)",240,"PEN-006"],["Desk Lamp",1250,"LMP-007"],["Water Bottle 1L",450,"BTL-008"]];
+let cart={0:1,1:2}, held=[{ref:"H-102",customer:"Fatema Begum",items:3,total:2140,time:"7:42 PM",cart:{4:2,5:1,7:2}}], holdSeq=103;
+const $=id=>document.getElementById(id), fmt=n=>'৳'+Number(n).toLocaleString();
+function renderProducts(q=''){$('pos').innerHTML=products.map(([n,p,sku],i)=>{if(q&&!(n+' '+sku).toLowerCase().includes(q.toLowerCase()))return'';return `<button class="tile" onclick="add(${i})"><b>${n}</b><small>${sku}</small><span class="price">${fmt(p)}</span></button>`}).join('')||'<p>No product found.</p>'}
+function add(i){cart[i]=(cart[i]||0)+1;render()}
+function setQty(i,q){if(q<1)delete cart[i];else cart[i]=q;render()}
+function total(){return Object.entries(cart).reduce((t,[i,q])=>t+products[i][1]*q,0)}
+function render(){
+ const entries=Object.entries(cart),count=entries.reduce((t,[,q])=>t+q,0),tot=total();
+ $('count').textContent=count;$('total').textContent=fmt(tot);$('rtotal').textContent=fmt(tot);
+ $('fab').textContent=`🛒 Cart · ${count} · ${fmt(tot)}`;
+ $('items').innerHTML=entries.length?entries.map(([i,q])=>{const[n,p,sku]=products[i];return `<div class="fpt-cart-item"><div><div class="fpt-cart-item-name">${n}</div><div class="fpt-cart-item-meta">${sku} · ${fmt(p)}</div><div class="fpt-qty"><button class="fpt-qty-btn" onclick="setQty(${i},${q-1})" aria-label="Decrease">−</button><input class="fpt-qty-input" type="number" value="${q}" min="0" onchange="setQty(${i},parseInt(this.value)||0)"><button class="fpt-qty-btn" onclick="setQty(${i},${q+1})" aria-label="Increase">+</button></div></div><div><div class="fpt-cart-item-total">${fmt(p*q)}</div><button class="fpt-cart-remove" onclick="setQty(${i},0)">Remove</button></div></div>`}).join(''):'<div class="fpt-cart-empty">Cart is empty — scan a barcode or tap a product.</div>';
+ $('receipt').innerHTML=entries.map(([i,q])=>`<tr><td>${products[i][0]} ×${q}</td><td style="text-align:right">${fmt(products[i][1]*q)}</td></tr>`).join('');
+ renderPay();renderHeld();
+}
+function paid(){return ['cash','bkash','card'].reduce((t,k)=>t+(parseFloat($('pay-'+k).value)||0),0)}
+function renderPay(){const tot=total(),p=paid(),ch=Math.max(0,p-tot),due=Math.max(0,tot-p);
+ $('paysummary').innerHTML=`<div class="fpt-cart-row"><span>Paid</span><span>${fmt(p)}</span></div>`+(ch?`<div class="fpt-cart-row fpt-pay-change"><span>Change</span><span>${fmt(ch)}</span></div>`:'')+(due?`<div class="fpt-cart-row fpt-pay-due"><span>Due</span><span>${fmt(due)}</span></div>`:'<div class="fpt-cart-row fpt-pay-change"><span>Fully paid ✓</span><span></span></div>')}
+['cash','bkash','card'].forEach(k=>$('pay-'+k).addEventListener('input',renderPay));
+$('quick').innerHTML=[100,500,1000,2000].map(a=>`<button class="fpt-pay-chip" onclick="quickCash(${a})">${fmt(a)}</button>`).join('')+`<button class="fpt-pay-chip" onclick="quickCash(total())">Exact</button>`;
+function quickCash(a){$('pay-cash').value=a;renderPay()}
+function openCart(){$('cartDrawer').classList.add('fpt-open');$('overlay').classList.add('fpt-open')}
+function closeCart(){$('cartDrawer').classList.remove('fpt-open');$('overlay').classList.remove('fpt-open')}
+function clearCart(){cart={};['cash','bkash','card'].forEach(k=>$('pay-'+k).value='');render()}
+function holdSale(){if(!Object.keys(cart).length)return alert('Cart is empty');held.unshift({ref:'H-'+(holdSeq++),customer:$('customer').value||'Walk-in',items:Object.values(cart).reduce((a,b)=>a+b,0),total:total(),time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),cart:{...cart}});clearCart();closeCart()}
+function resumeSale(ref){const h=held.find(x=>x.ref===ref);if(!h)return;held=held.filter(x=>x.ref!==ref);cart={...h.cart};render();openCart()}
+function discardSale(ref){held=held.filter(x=>x.ref!==ref);renderHeld()}
+function renderHeld(){$('held').innerHTML=held.length?held.map(h=>`<div class="fpt-hold-item"><span class="fpt-hold-ref">#${h.ref}</span><span>${h.customer}</span><span class="fpt-hold-meta">${h.items} items · ${h.time}</span><strong>${fmt(h.total)}</strong><button class="fpt-cart-remove" onclick="discardSale('${h.ref}')">Discard</button><button class="fpt-btn-resume fpt-resume" onclick="resumeSale('${h.ref}')">▶ Resume</button></div>`).join(''):'<div class="fpt-cart-empty">No held sales.</div>'}
+function checkout(){const due=Math.max(0,total()-paid());alert(due?`Demo checkout: ${fmt(due)} still due.`:'Demo checkout complete ✓');if(!due){clearCart();closeCart()}}
+$('barcode').addEventListener('input',e=>renderProducts(e.target.value.trim()));
+$('barcode').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.trim().toLowerCase();const i=products.findIndex(([n,,sku])=>sku.toLowerCase()===q);if(i>=0){add(i);e.target.value='';renderProducts();openCart()}});
+$('customer').addEventListener('change',e=>$('custmeta').textContent=e.target.value?e.target.value+' · no due balance':'No due balance');
+const orders=[[1001,"Amin Khan",3,4850,4850,"paid"],[1002,"Fatema Begum",1,1450,500,"partial"],[1003,"Nasir Chowdhury",5,9200,0,"due"],[1004,"Sumaiya Tapsin",2,2100,2100,"paid"]];
+$('orders').innerHTML=orders.map(o=>`<tr><td>#${o[0]}</td><td>${o[1]}</td><td>${o[2]}</td><td>${fmt(o[3])}</td><td>${fmt(o[4])}</td><td><span class="badge ${o[5]}">${o[5].toUpperCase()}</span></td></tr>`).join('');
+renderProducts();render();
+</script></body></html>
