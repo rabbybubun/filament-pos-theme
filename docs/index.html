@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filament POS Theme — Live Demo</title>
+<meta name="description" content="Dense POS / CRM theme for Filament: compact tables, POS grid, light and dark mode, receipt and invoice print styles.">
+<style>
+:root{--fpt-bg:#f4f6f8;--fpt-surface:#fff;--fpt-surface-muted:#eef1f4;--fpt-border:#dde3e8;--fpt-text:#17202a;--fpt-muted:#5b6b7a;--fpt-accent:#0f766e;--fpt-accent-hover:#115e59;--fpt-shadow:0 1px 2px rgb(16 24 40/.06),0 1px 3px rgb(16 24 40/.08)}
+.dark{--fpt-bg:#0b1117;--fpt-surface:#121a22;--fpt-surface-muted:#18222c;--fpt-border:#26313d;--fpt-text:#e6edf3;--fpt-muted:#93a5b5;--fpt-accent:#2dd4bf;--fpt-accent-hover:#5eead4}
+*{box-sizing:border-box}body{margin:0;font:13.5px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fpt-bg);color:var(--fpt-text)}
+a{color:var(--fpt-accent)} .top{height:52px;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--fpt-surface);border-bottom:1px solid var(--fpt-border);position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:16px}.logo span{color:var(--fpt-accent)} .sp{flex:1}
+.btn{height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--fpt-border);background:var(--fpt-surface);color:var(--fpt-text);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--fpt-accent);border-color:var(--fpt-accent);color:#fff}.dark .btn.primary{color:#04211d}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 60px}
+.hero h1{font-size:34px;margin:8px 0}.hero p{color:var(--fpt-muted);font-size:16px;max-width:760px}
+code{background:var(--fpt-surface-muted);padding:2px 7px;border-radius:6px}
+.grid2{display:grid;grid-template-columns:1fr 360px;gap:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--fpt-surface);border:1px solid var(--fpt-border);border-radius:12px;box-shadow:var(--fpt-shadow);padding:16px;margin:16px 0}
+.card h2{margin:0 0 12px;font-size:18px}
+.pos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{text-align:left;padding:14px;border:1px solid var(--fpt-border);border-radius:10px;background:var(--fpt-surface);color:var(--fpt-text);cursor:pointer}
+.tile:hover{border-color:var(--fpt-accent)} .tile b{display:block;margin-bottom:6px}.price{color:var(--fpt-accent);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-transform:uppercase;font-size:11px;letter-spacing:.04em;color:var(--fpt-muted);text-align:left}
+th,td{padding:7px 10px;border-bottom:1px solid var(--fpt-border)}tr:hover td{background:var(--fpt-surface-muted)}
+.badge{padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}.paid{background:#dcfce7;color:#166534}.due{background:#fee2e2;color:#991b1b}.partial{background:#fef3c7;color:#92400e}
+.dark .paid{background:#14532d;color:#bbf7d0}.dark .due{background:#7f1d1d;color:#fecaca}.dark .partial{background:#713f12;color:#fde68a}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding-top:12px}
+.receipt{width:300px;margin:auto;background:#fff;color:#111;padding:20px;font-family:ui-monospace,monospace;font-size:13px;border:1px dashed #bbb}
+.receipt h3{text-align:center;margin:0}.receipt table td{border:0;padding:3px 0;color:#111}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.shots img{width:100%;border-radius:10px;border:1px solid var(--fpt-border)}
+footer{color:var(--fpt-muted);text-align:center;padding:30px}
+@media print{body>*{display:none}body>.print-area{display:block}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">Filament <span>POS Theme</span></div><a href="https://github.com/rabbybubun/filament-pos-theme">GitHub</a><a href="https://packagist.org/packages/rabbybubun/filament-pos-theme">Packagist</a><div class="sp"></div><button class="btn" onclick="document.documentElement.classList.toggle('dark')">🌙 Dark / Light</button><a class="btn primary" style="display:flex;align-items:center;text-decoration:none" href="https://github.com/rabbybubun/filament-pos-theme">⭐ Star on GitHub</a></header>
+<main class="wrap">
+<section class="hero"><h1>Dense POS / CRM theme for Filament</h1><p>Compact tables, tighter sidebar &amp; topbar, POS product grid, light + dark mode, and 58/80mm receipt + A4 invoice print styles. Pure CSS overlay — no Blade views forked.</p><p><code>composer require rabbybubun/filament-pos-theme</code></p></section>
+
+<div class="grid2">
+<section class="card"><h2>🛒 POS product grid — click to add to cart</h2><div class="pos" id="pos"></div></section>
+<aside class="card"><h2>Cart</h2><table><tbody id="cart"><tr><td colspan="3" style="color:var(--fpt-muted)">Cart is empty — click a product.</td></tr></tbody></table><div class="total"><span>Total</span><span id="total">৳0</span></div><p><button class="btn primary" style="width:100%" onclick="window.print()">Print receipt</button></p></aside>
+</div>
+
+<section class="card"><h2>📋 Compact orders table</h2><div style="overflow-x:auto"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+
+<div class="grid2">
+<section class="card print-area"><h2>🧾 80mm receipt print preview</h2><div class="receipt"><h3>Faridpur Web Host</h3><p style="text-align:center">POS Receipt · #1001</p><hr><table id="receipt"></table><hr><table><tr><td><b>Total</b></td><td style="text-align:right"><b id="rtotal">৳0</b></td></tr></table><p style="text-align:center">Thank you!</p></div></section>
+<section class="card"><h2>✨ Features</h2><ul><li>Compact tables, tabular numbers, status badges</li><li>Light + dark via Filament <code>.dark</code> class</li><li>CSS variables <code>--fpt-*</code> for brand colours &amp; density</li><li>58mm / 80mm receipt + A4 invoice print styles</li><li>Responsive POS grid, larger touch targets on phones</li><li>Filament v3 + v4, Laravel 10–12, PHP 8.1+</li></ul><p>⭐ If this helps you, please <a href="https://github.com/rabbybubun/filament-pos-theme">star the repo</a> ❤️</p></section>
+</div>
+
+<section class="card"><h2>📸 Screenshots</h2><div class="shots">
+<img src="screenshots/pos-grid-light.png" alt="POS grid light mode">
+<img src="screenshots/orders-dark.png" alt="Orders table dark mode">
+<img src="screenshots/receipt-print.png" alt="Receipt print preview">
+</div></section>
+</main>
+<footer>MIT · Md. Rabby Islam · <a href="https://smrabby.com">smrabby.com</a></footer>
+<script>
+const products=[["Premium Cotton Panjabi",1450],["Wireless Mouse",850],["Mechanical Keyboard",3200],["USB-C Hub",1950],["Notebook A5",180],["Ball Pen (12 pcs)",240],["Desk Lamp",1250],["Water Bottle 1L",450]];
+const cart={};
+const pos=document.getElementById('pos');
+products.forEach(([n,p],i)=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<b>${n}</b><span class="price">৳${p.toLocaleString()}</span>`;b.onclick=()=>{cart[i]=(cart[i]||0)+1;render()};pos.appendChild(b)});
+function render(){let t=0,rows='',rrows='';for(const i in cart){const[n,p]=products[i],q=cart[i];t+=p*q;rows+=`<tr><td>${n}</td><td>×${q}</td><td style="text-align:right">৳${(p*q).toLocaleString()}</td></tr>`;rrows+=`<tr><td>${n} ×${q}</td><td style="text-align:right">৳${(p*q).toLocaleString()}</td></tr>`}
+document.getElementById('cart').innerHTML=rows||'<tr><td colspan="3">Cart is empty</td></tr>';
+document.getElementById('receipt').innerHTML=rrows;document.getElementById('total').textContent='৳'+t.toLocaleString();document.getElementById('rtotal').textContent='৳'+t.toLocaleString()}
+const orders=[[1001,"Amin Khan",3,4850,4850,"paid"],[1002,"Fatema Begum",1,1450,500,"partial"],[1003,"Nasir Chowdhury",5,9200,0,"due"],[1004,"Sumaiya Tapsin",2,2100,2100,"paid"],[1005,"Rifat Khan",4,6700,3000,"partial"]];
+document.getElementById('orders').innerHTML=orders.map(o=>`<tr><td>#${o[0]}</td><td>${o[1]}</td><td>${o[2]}</td><td>৳${o[3].toLocaleString()}</td><td>৳${o[4].toLocaleString()}</td><td><span class="badge ${o[5]}">${o[5].toUpperCase()}</span></td></tr>`).join('');
+cart[0]=1;cart[1]=2;render();
+</script>
+</body>
+</html>

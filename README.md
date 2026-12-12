@@ -109,16 +109,17 @@ For A4, use `<div class="fpt-invoice">` with a normal table; totals can use `.fp
 | `density` | `FILAMENT_POS_THEME_DENSITY` | `compact` | Informational; real density is the `--fpt-*` CSS variables |
 | `receipt_width` | `FILAMENT_POS_THEME_RECEIPT_WIDTH` | `80mm` | Default `.fpt-receipt` width (`58mm`, `80mm`, `a4`) |
 
+## Live demo
+
+👉 **[rabbybubun.github.io/filament-pos-theme](https://rabbybubun.github.io/filament-pos-theme/)** — interactive preview: POS grid + cart, compact orders table, light/dark toggle, receipt print preview.
+
 ## Screenshots
 
-> 📸 Screenshots coming soon — placeholder section.
->
-> Planned: (1) POS product grid + cart, (2) compact orders table in light mode,
-> (3) the same table in dark mode, (4) 80mm receipt print preview,
-> (5) A4 invoice print preview, (6) mobile layout.
->
-> Drop images into `screenshots/` and reference them here, e.g.
-> `![Orders table — light mode](screenshots/orders-light.png)`.
+![POS product grid + cart — light mode](screenshots/pos-grid-light.png)
+
+![Compact orders table — dark mode](screenshots/orders-dark.png)
+
+![80mm receipt + print styles](screenshots/receipt-print.png)
 
 ## Testing
 
